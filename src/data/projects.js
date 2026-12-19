@@ -38,7 +38,7 @@ export const projects = [
     group: "AI",
     desc: "Flag unusual prices, discounts, quantities, and shipping times with Isolation Forest. Review flagged records in a CSV upload or explore precision and recall on 510 synthetic transactions.",
     links: [
-      demo("https://python-nexcayvkimedufvc96bgrk.streamlit.app/"),
+      demo("https://transaction-anomaly-monitor.streamlit.app/"),
       repo("transaction-anomaly-monitor"),
     ],
     stack: ["Python", "scikit-learn", "Pandas", "Streamlit"],
@@ -63,7 +63,7 @@ export const projects = [
     desc: "Search for an Old School RuneScape item, forecast its price from Grand Exchange history, and estimate the potential return on a trade.",
     links: [
       demo(
-        "https://marcusbullock22-python-runescapeitemmerchermain-usrsts.streamlit.app/",
+        "https://ge-ledger.streamlit.app/",
       ),
       repo("ge-ledger"),
     ],
@@ -95,6 +95,13 @@ export const projects = [
   },
   {
     name: "Hot Potato Game Manager",
+    group: "Games",
+    desc: "Manage a multiplayer dice game in the browser. Track eliminations, recalculate payouts when players leave, and export the round history as JSON.",
+    links: [demo("https://hot-potato-game-manager.streamlit.app/"), repo("hot-potato-game-manager")],
+    stack: ["Python", "Streamlit", "Unit testing"],
+  },
+  {
+    name: "FFXIV Hot Potato Plugin",
     group: "Games",
     desc: "Run a party dice game inside Final Fantasy XIV. The plugin reads rolls, tracks turn order, announces eliminations, and adds new losing numbers each round.",
     links: [repo("ffxiv-hot-potato")],
