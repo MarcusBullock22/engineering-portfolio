@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI Data Quality Monitor · Marcus Bullock</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6fa;
+        color: #14253d;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(100% - 32px, 1020px);
+        margin: 32px auto;
+      }
+      header,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      a {
+        color: #2154a8;
+        font-weight: 600;
+      }
+      h1 {
+        letter-spacing: -0.045em;
+        font-size: clamp(30px, 5vw, 50px);
+        line-height: 1.1;
+        margin: 36px 0 12px;
+      }
+      p {
+        max-width: 78ch;
+        color: #435472;
+      }
+      section {
+        background: white;
+        border: 1px solid #dde4f0;
+        border-radius: 18px;
+        padding: clamp(14px, 3vw, 26px);
+        margin: 22px 0;
+      }
+      input {
+        width: 100%;
+        accent-color: #2154bb;
+        margin: 18px 0;
+        cursor: pointer;
+      }
+      label,
+      h2 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+      }
+      button,
+      select {
+        background: white;
+        color: #173e75;
+        padding: 8px 12px;
+        border: 1px solid #c0cde1;
+        border-radius: 8px;
+        cursor: pointer;
+        font: inherit;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 0;
+      }
+      dl div {
+        background: #edf4ff;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      dt {
+        font-size: 14px;
+      }
+      dd {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: #184599;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        white-space: nowrap;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #e5ebf4;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #edf4ff;
+      }
+      .scroll {
+        max-height: 380px;
+        overflow: auto;
+        margin-top: 14px;
+      }
+      td:last-child {
+        font-weight: 600;
+        color: #067259;
+      }
+      tr[data-normal] td:last-child {
+        color: #9b501a;
+      }
+      small {
+        display: block;
+        color: #536683;
+      }
+      output {
+        font-family: monospace;
+        color: #2154a8;
+      }
+      @media (max-width: 660px) {
+        dl {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/#projects">← Marcus Bullock</a
+        ><a
+          href="https://github.com/MarcusBullock22/Python/tree/main/AIDataQualityMvp"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Streamlit source ↗</a
+        >
+      </header>
+      <h1>AI Data Quality Monitor</h1>
+      <p>
+        How many transactions would you send for review? Move the cutoff to
+        explore 500 ordinary transactions and 10 deliberately unusual ones. A
+        higher score means the model found a record more unusual.
+      </p>
+      <section>
+        <div class="row">
+          <label for="cutoff"
+            >Flag scores above <output id="value">0.000</output></label
+          ><button id="reset">Reset cutoff</button>
+        </div>
+        <input
+          id="cutoff"
+          type="range"
+          min="-0.145"
+          max="0.035"
+          step="0.001"
+          value="0"
+          disabled
+        />
+        <dl aria-live="polite">
+          <div>
+            <dt>Flagged</dt>
+            <dd id="count">—</dd>
+          </div>
+          <div>
+            <dt>False positives</dt>
+            <dd id="wrong">—</dd>
+          </div>
+          <div>
+            <dt>Precision</dt>
+            <dd id="precision">—</dd>
+          </div>
+          <div>
+            <dt>Recall</dt>
+            <dd id="recall">—</dd>
+          </div>
+        </dl>
+        <p id="summary" role="status">Loading model scores…</p>
+        <small
+          >Precision measures how many flags are correct. Recall measures how
+          many of the 10 planted anomalies were caught.</small
+        >
+      </section>
+      <section>
+        <div class="row">
+          <h2>Transaction review</h2>
+          <select id="filter" aria-label="Filter records">
+            <option value="flagged">Flagged records</option>
+            <option value="wrong">False positives</option>
+            <option value="missed">Missed anomalies</option>
+            <option value="all">All records</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Quantity</th>
+                <th>Unit price</th>
+                <th>Discount</th>
+                <th>Ship days</th>
+                <th>Score</th>
+                <th>Known label</th>
+              </tr>
+            </thead>
+            <tbody id="records"></tbody>
+          </table>
+        </div>
+      </section>
+      <small
+        >Browser demo using precomputed Isolation Forest scores from the Python
+        project’s synthetic data. The 500 ordinary records also trained the
+        model. These results illustrate the cutoff and do not estimate
+        performance on unseen customer data.</small
+      >
+    </main>
+    <script src="review.js"></script>
+  </body>
+</html>
