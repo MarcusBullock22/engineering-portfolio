@@ -24,3 +24,7 @@ The optional EmailJS integration uses `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_T
 | `npm test` | Runs the component suite in jsdom |
 | `npm run build` | Produces the Vercel site in `dist/` |
 | `npm run preview` | Serves the production build locally |
+
+## Code organization
+
+[Sections](src/sections/) compose the page from [components](src/components/), [hooks](src/hooks/) and [data](src/data/). Vite copies [public files](public/) into the build unchanged, including the [sitemap](public/sitemap.xml) and [crawler instructions](public/robots.txt).
