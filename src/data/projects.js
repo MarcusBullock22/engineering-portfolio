@@ -20,18 +20,22 @@ const folioDemo = /^https:\/\/[^/\s]+\/?$/.test(folioUrl ?? "")
 // Order determines which three projects appear first on wide screens.
 export const projects = [
   {
+    name: "MAI · AI Personal Assistant",
+    group: "AI",
+    desc: "Talk to an animated assistant, find time between meetings and confirm a calendar change. The browser demo uses fictional data. The Windows edition adds optional AI replies.",
+    links: [
+      demo("/mai/index.html"),
+      repo("mai-ai-assistant"),
+      demo("https://github.com/MarcusBullock22/mai-ai-assistant/blob/main/ARCHITECTURE.md", "Architecture"),
+    ],
+    stack: ["Rust", "Tauri", "JavaScript", "Web Speech", "OpenAI"],
+  },
+  {
     name: "Retail Delta Lakehouse",
     group: "Data",
     desc: "Trace retail orders from S3, PostgreSQL, and a product API through validation and daily revenue reporting. Restore a previous Delta snapshot after a bad load.",
     links: [repo("retail-delta-lakehouse")],
     stack: ["Databricks", "PySpark", "Delta Lake", "SQL"],
-  },
-  {
-    name: "Folio · Scholarship Tracker",
-    group: "Data",
-    desc: "Explore scholarship matches, track deadlines and see how application decisions affect funding. Folio imports listings into PostgreSQL and ranks them by topic, deadline and award size.",
-    links: [...folioDemo, repo("folio-scholarships")],
-    stack: ["Python", "Flask", "PostgreSQL", "ETL", "Docker"],
   },
   {
     name: "AI Data Quality Monitor",
@@ -42,6 +46,13 @@ export const projects = [
       repo("transaction-anomaly-monitor"),
     ],
     stack: ["Python", "scikit-learn", "Pandas", "Streamlit"],
+  },
+  {
+    name: "Folio · Scholarship Tracker",
+    group: "Data",
+    desc: "Explore scholarship matches, track deadlines and see how application decisions affect funding. Folio imports listings into PostgreSQL and ranks them by topic, deadline and award size.",
+    links: [...folioDemo, repo("folio-scholarships")],
+    stack: ["Python", "Flask", "PostgreSQL", "ETL", "Docker"],
   },
   {
     name: "Search & Rescue Candidate Locator",

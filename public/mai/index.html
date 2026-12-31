@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100b20" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>MAI · Interactive assistant demo</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <div id="workspace">
+        <header>
+          <strong
+            ><svg viewBox="0 0 32 32">
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M14 1Q15 15 28 16Q15 18 14 31Q12 18 0 16Q12 14 14 1M26 0Q26 6 32 7Q26 8 26 14Q25 8 20 7Q25 6 26 0"
+              /></svg
+            >MAI <small>DEMO</small></strong
+          >
+          <nav>
+            <button
+              id="transcript"
+              title="Conversation"
+              aria-label="Conversation"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5" />
+              </svg>
+            </button>
+            <button id="settings" aria-label="Settings" title="Settings">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7h5m4 0h9M3 17h9m4 0h5" />
+                <circle cx="10" cy="7" r="2.5" />
+                <circle cx="14" cy="17" r="2.5" />
+              </svg>
+            </button>
+          </nav>
+        </header>
+        <div class="scene">
+          <div class="portrait">
+            <img src="./mai.webp" alt="Mai" />
+            <svg id="lips" aria-hidden="true" viewBox="0 0 1254 1254">
+              <defs>
+                <clipPath id="opening"><path id="shape" /></clipPath>
+              </defs>
+              <g clip-path="url(#opening)">
+                <path fill="#561d32" d="M560 695h134v100H560z" />
+                <ellipse cx="627" cy="769" rx="43" ry="23" fill="#df727b" />
+                <path fill="#fff0e6" d="M564 697h130v28Q628 740 564 725Z" />
+              </g>
+              <use
+                href="#shape"
+                fill="none"
+                stroke="#621f33"
+                stroke-width="3"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="dock">
+          <div id="presence"><i></i><span id="presenceText">Ready</span></div>
+          <div id="answer" aria-live="polite">
+            Hi, I’m Mai. What would you like to try?
+          </div>
+          <div id="examples">
+            <button>Plan my day</button><button>Log two eggs</button
+            ><button>Remember my favorite color is teal</button>
+          </div>
+          <div class="actions">
+            <button id="review" hidden></button
+            ><button id="speak" hidden>Replay</button
+            ><button id="silence" hidden>Stop speaking</button>
+          </div>
+          <form id="ask">
+            <button
+              type="button"
+              id="mic"
+              aria-label="Talk to Mai"
+              title="Talk to Mai"
+            >
+              Talk to Mai
+            </button>
+            <textarea
+              rows="1"
+              id="question"
+              maxlength="400"
+              required
+              placeholder="Message Mai…"
+              aria-label="Message Mai"
+            ></textarea>
+            <button id="send" aria-label="Send">
+              <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+            </button>
+          </form>
+        </div>
+        <dialog id="sheet">
+          <div class="bar">
+            <h2 id="sheetTitle"></h2>
+            <button id="close" aria-label="Close">×</button>
+          </div>
+          <div id="history" hidden></div>
+
+          <div id="options" hidden>
+            <p>
+              This sandbox starts with fictional events and meals. Please use
+              sample information.
+            </p>
+            <label
+              ><input type="checkbox" id="voice" checked /> Speak replies</label
+            >
+            <p>
+              Voice input is push-to-talk. Your browser may process speech
+              online. Typed commands work without a microphone.
+            </p>
+            <label
+              ><input type="checkbox" id="save" /> Keep demo state on this
+              device</label
+            >
+            <p>
+              Only your sample totals, calendar, reminders and remembered note
+              persist. Closing the page clears the conversation.
+            </p>
+            <div id="ai" hidden>
+              <label
+                ><input type="checkbox" id="allow" /> Enable OpenAI for
+                unmatched questions</label
+              >
+              <p>
+                Uses your desktop API key and sends only the current question.
+                Charges may apply.
+              </p>
+            </div>
+            <button id="reset">Reset demo</button>
+          </div>
+        </dialog>
+        <footer>
+          Fictional data <span>·</span> <button id="about">How it works</button>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
