@@ -17,7 +17,7 @@ Vite prints the local URL. The game runs at `/games/jordans/index.html` from the
 
 ## Configuration and build
 
-The optional EmailJS integration uses `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`. The scholarship demo URL can be configured through `VITE_FOLIO_URL`. Vite exposes these values to browsers, so they must contain only public settings.
+The contact section uses direct email, LinkedIn and GitHub links from [profile.js](src/data/profile.js). Set `VITE_FOLIO_URL` to the public scholarship demo URL. Vite exposes this value to browsers.
 
 | Command | Result |
 | --- | --- |

@@ -1,4 +1,3 @@
-import { Toaster } from "sonner";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
@@ -24,7 +23,6 @@ const sections = [
 export default function PortfolioSite() {
   return (
     <>
-      <Toaster position="top-right" richColors closeButton />
       <Navigation items={sections} />
       <main>
         {sections.map(({ id, View }) => (

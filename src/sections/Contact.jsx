@@ -1,35 +1,31 @@
+import { ArrowUpRight } from "lucide-react";
 import Section from "../components/Section";
-import { Mail, MapPin } from "lucide-react";
 import { profile } from "../data/profile";
-import ContactForm from "../components/ContactForm";
 
-const Contact = () => {
+export default function Contact() {
   return (
-    <Section id="contact" label="Contact">
-      <div className="grid lg:grid-cols-2 gap-8 items-start">
-        {/* Left Panel */}
-        <div className="portfolio-card">
-          <h3 className="text-lg font-bold">Email me</h3>
-          <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-            If you have a question about my work, include the project name so I
-            know where to start.
-          </p>
-          <div className="mt-4 space-y-2 text-sm">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 px-2 py-2 text-sm break-all rounded-xl primary hover:opacity-90"
-            >
-              <Mail className="w-4 h-4" /> {profile.email}
-            </a>
-            <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-              <MapPin className="w-4 h-4" /> {profile.location}
-            </div>
-          </div>
-        </div>
-        <ContactForm />{" "}
+    <Section id="contact" label="Get in touch">
+      <p className="max-w-prose text-lg text-[var(--muted)]">
+        I’m always interested in discussing data engineering, distributed systems
+        and AI research. If you have a role in mind or a question about one of
+        my projects, I’d be glad to hear from you.
+      </p>
+      <div className="mt-5 flex flex-wrap gap-x-8 font-semibold text-[var(--green)]">
+        <a className="py-3" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
+        {["LinkedIn", "GitHub"].map((label) => (
+          <a
+            key={label}
+            className="inline-flex items-center gap-1 py-3"
+            href={profile.socials[label.toLowerCase()]}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label} <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </Section>
   );
-};
-
-export default Contact;
+}
