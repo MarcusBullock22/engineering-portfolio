@@ -1,6 +1,7 @@
 export const profile = {
   name: "Marcus Bullock",
   title: "Principal Data Engineer",
+  clearance: "Active TS/SCI with CI Polygraph",
   tagline:
     "At Maximus, I build data platforms and APIs for defense teams. I work on the rules that decide which records to trust when systems disagree.",
   location: "Fayetteville, NC",

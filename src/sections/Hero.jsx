@@ -6,6 +6,9 @@ export default function Hero() {
       <div className="identity">
         <p className="eyebrow">{profile.title}</p>
         <h1 id="name">{profile.name}</h1>
+        <p className="mt-2 mb-4 text-sm font-semibold text-[var(--green)] sm:text-base">
+          {profile.clearance}
+        </p>
       </div>
       <div className="portrait">
         <img
