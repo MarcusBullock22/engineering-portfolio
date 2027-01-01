@@ -7,11 +7,14 @@ import { useState } from "react";
 function Notes() {
   const [selected, setSelected] = useState(null);
   return (
-    <Section id="notes" label="Notes & Blog">
+    <Section id="notes" label="Research & notes">
       <div className="grid gap-6 md:grid-cols-2 ">
-        {posts.map((post) => (
-          <NoteCard key={post.title} post={post} onOpen={setSelected} />
-        ))}
+        {posts
+          .slice()
+          .reverse()
+          .map((post) => (
+            <NoteCard key={post.title} post={post} onOpen={setSelected} />
+          ))}
       </div>
       {selected && (
         <NoteDialog post={selected} onDismiss={() => setSelected(null)} />

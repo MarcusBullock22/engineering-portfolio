@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".7" fill="#9fbbad"/></pattern></defs>
+<path fill="#deebe4" d="M0 0h480v300H0z"/><path fill="url(#dots)" d="M0 0h480v300H0z"/>
+<g stroke="#366b5d" stroke-width="2"><path d="M118 75h17q14 0 14 14v122q0 14-14 14h-17m0-75h67m102 0h65m-176-6 9 6-9 6m167-12 9 6-9 6"/>
+<g fill="#fafcf7"><rect x="15" y="53" width="106" height="44" rx="4"/><rect x="15" y="128" width="106" height="44" rx="4"/><rect x="15" y="203" width="106" height="44" rx="4"/></g>
+<g fill="#164b3f" stroke="#c0dbcb"><path d="M182 175l54-29 54 29-54 29z"/><path d="M182 158l54-29 54 29-54 29z"/><path d="M182 141l54-29 54 29-54 29z"/></g>
+<rect x="355" y="112" width="102" height="76" rx="4" fill="#fafcf7"/><path stroke-width="11" d="M380 171v-16m17 16v-31m17 31v-23m17 23v-44"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-size="16" fill="#153d34"><text x="68" y="81">S3</text><text x="68" y="156">PostgreSQL</text><text x="68" y="231">Product API</text><text x="236" y="96">Validation</text><text x="236" y="228">Delta Lake</text><text x="406" y="213">Revenue</text></g></svg>

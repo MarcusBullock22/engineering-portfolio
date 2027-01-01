@@ -11,32 +11,27 @@ import Notes from "./sections/Notes";
 import Contact from "./sections/Contact";
 
 const sections = [
-  { id: "hero", label: "Home" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "certs", label: "Education & Certifications" },
-  { id: "about", label: "About" },
-  { id: "notes", label: "Notes" },
-  { id: "contact", label: "Contact" },
+  { id: "hero", label: "Home", View: Hero },
+  { id: "projects", label: "Projects", View: Projects },
+  { id: "experience", label: "Experience", View: Experience },
+  { id: "notes", label: "Research", View: Notes },
+  { id: "skills", label: "Skills", View: Skills },
+  { id: "certs", label: "Education", View: Education },
+  { id: "about", label: "About", View: About },
+  { id: "contact", label: "Contact", View: Contact },
 ];
 
 export default function PortfolioSite() {
   return (
-    <div className="min-h-screen bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+    <>
       <Toaster position="top-right" richColors closeButton />
       <Navigation items={sections} />
       <main>
-        <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <About />
-        <Notes />
-        <Contact />
+        {sections.map(({ id, View }) => (
+          <View key={id} />
+        ))}
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

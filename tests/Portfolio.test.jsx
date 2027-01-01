@@ -74,8 +74,42 @@ it("opens the credit risk paper in a separate tab", () => {
 
 it("links the featured engineering projects to their standalone repositories", () => {
   render(<Projects />);
-  const links = screen.getAllByRole("link", { name: "Repo" }).map(link => link.href);
-  for (const name of ["retail-delta-lakehouse", "transaction-anomaly-monitor", "folio-scholarships", "ge-ledger", "retail-sql-analytics", "guild-raid-coordinator", "animal-rescue-analytics", "deep-q-learning-maze", "ffxiv-hot-potato", "all-along-the-jordans"]) {
+  const links = screen
+    .getAllByRole("link", { name: "Repo" })
+    .map((link) => link.href);
+  for (const name of [
+    "retail-delta-lakehouse",
+    "transaction-anomaly-monitor",
+    "folio-scholarships",
+    "ge-ledger",
+    "retail-sql-analytics",
+    "guild-raid-coordinator",
+    "animal-rescue-analytics",
+    "deep-q-learning-maze",
+    "ffxiv-hot-potato",
+    "all-along-the-jordans",
+  ]) {
     expect(links).toContain("https://github.com/MarcusBullock22/" + name);
   }
+});
+
+it("keeps featured case studies and the full index available", async () => {
+  const { container } = render(<Projects />);
+  expect(container.querySelectorAll("article")).toHaveLength(12);
+  const studies = screen.getAllByText("Case study");
+  expect(studies).toHaveLength(3);
+  await userEvent.click(studies[2]);
+  expect(studies[2].parentElement.open).toBe(true);
+  expect(screen.getByRole("link", { name: "Try the cutoff" }).pathname).toBe(
+    "/demos/data-quality/index.html",
+  );
+});
+
+it("opens the current job by default and lets readers expand earlier roles", async () => {
+  const { container } = render(<PortfolioSite />);
+  const jobs = container.querySelectorAll("#experience details");
+  expect(jobs[0].open).toBe(true);
+  expect(jobs[1].open).toBe(false);
+  await userEvent.click(jobs[1].querySelector("summary"));
+  expect(jobs[1].open).toBe(true);
 });

@@ -48,7 +48,7 @@ function ContactForm() {
             readOnly={sending}
             id="from_name"
             name="from_name"
-            className="mt-1 w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="mt-1 w-full px-3 py-2 rounded bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
             placeholder="Your name"
             required
           />
@@ -62,7 +62,7 @@ function ContactForm() {
             type="email"
             id="reply_to"
             name="reply_to"
-            className="mt-1 w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="mt-1 w-full px-3 py-2 rounded bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
             placeholder="you@company.com"
             required
           />
@@ -79,17 +79,13 @@ function ContactForm() {
           id="message"
           name="message"
           rows={5}
-          className="mt-1 w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="mt-1 w-full px-3 py-2 rounded bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"
           placeholder="Tell me about your project..."
           required
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl  bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold hover:shadow-lg transition"
-      >
+      <button type="submit" disabled={sending} className="mt-4 primary">
         {sending ? "Sending…" : "Send Message"}{" "}
         <ArrowRight className="w-4 h-4" />
       </button>

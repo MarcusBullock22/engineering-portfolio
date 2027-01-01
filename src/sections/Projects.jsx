@@ -15,7 +15,7 @@ function Projects() {
   );
   return (
     <Section id="projects" label="Projects">
-      <div className="flex items-center justify-between gap-3 mb-6">
+      <div className="project-controls">
         <ProjectFilters value={filter} onChange={setFilter} groups={groups} />
         <span
           role="status"
@@ -25,7 +25,7 @@ function Projects() {
         </span>
       </div>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="project-list">
         {filtered.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}{" "}
