@@ -28,7 +28,7 @@ function Projects() {
       <div className="project-list">
         {filtered.map((project) => (
           <ProjectCard key={project.name} project={project} />
-        ))}{" "}
+        ))}
       </div>
     </Section>
   );

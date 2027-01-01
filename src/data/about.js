@@ -1,6 +1,6 @@
 export const about = {
   intro:
-    "I started out building software. Somewhere along the way, I got more interested in what happened before the data reached the screen. When two systems disagree, which record should the application trust? Today, as a Principal Data Engineer at Maximus, I work with the people who use that data to answer questions like that, then build the rules into the platform.",
+    "I started out building software. What drew me into data engineering was a question I kept running into as a developer. When two systems disagree, which record should the application trust? I like sitting down with the people who use those records, figuring out where the disagreement starts and turning their answer into a rule we can test.",
   highlights: [
     "Designing data models that multiple teams can use",
     "Moving legacy data without losing its history",
@@ -9,10 +9,6 @@ export const about = {
     "Testing pipelines for missing or conflicting records",
     "Explaining technical trade-offs to engineers and analysts",
   ],
-  fun: [
-    "I spend most of my downtime with my wife and daughter.",
-    "I’m working my way through Old School RuneScape on an Ironman account.",
-    "I brought a Flash game my team made in 2013 back to life in the browser. You can play All Along the Jordans in Projects.",
-    "On weekends, I like trying new recipes on my Traeger.",
-  ],
+  downtime:
+    "I spend most of my free time with my wife and daughter. When I get a little time to myself, I’m usually grinding away on my Old School RuneScape Ironman or trying a new recipe on the Traeger.",
 };

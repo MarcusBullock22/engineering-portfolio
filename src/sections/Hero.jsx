@@ -15,7 +15,7 @@ export default function Hero() {
           src="/portrait.jpg"
           width="1254"
           height="1254"
-          alt="Marcus Bullock"
+          alt={profile.name}
         />
       </div>
       <div className="bio">

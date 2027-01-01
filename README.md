@@ -2,7 +2,7 @@
 
 [Portfolio](https://marcusportfolio-six.vercel.app/) · [Play All Along the Jordans](https://marcusportfolio-six.vercel.app/games/jordans/index.html) · [Game source](https://github.com/MarcusBullock22/all-along-the-jordans)
 
-This React site presents engineering projects, work experience, credentials and technical writing. Each section has its own component in [src/components](src/components). [Project data](src/data/projects.js) supplies the cards and links to source repositories and live demos.
+This React site presents engineering projects, work experience, credentials and technical writing. [Project data](src/data/projects.js) supplies the cards and links to source repositories and live demos.
 
 ## Local development
 
@@ -17,7 +17,7 @@ Vite prints the local URL. The game runs at `/games/jordans/index.html` from the
 
 ## Configuration and build
 
-The optional EmailJS integration uses `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`. The scholarship demo URL can be configured through `VITE_FOLIO_URL`. Vite exposes these values to browsers, so they must contain only public settings.
+The contact section uses direct email, LinkedIn and GitHub links from [profile.js](src/data/profile.js). Set `VITE_FOLIO_URL` to the public scholarship demo URL. Vite exposes this value to browsers.
 
 | Command | Result |
 | --- | --- |

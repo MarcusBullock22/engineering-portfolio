@@ -12,7 +12,7 @@ export function sample() {
     reminders: [],
   };
 }
-export function clock(n) {
+function clock(n) {
   return (
     (Math.floor(n / 60) % 12 || 12) +
     ":" +
@@ -20,7 +20,7 @@ export function clock(n) {
     (n < 720 ? " AM" : " PM")
   );
 }
-export function gap(events, duration) {
+function gap(events, duration) {
   let start = 540;
   for (const [from, to] of events) {
     if (start + duration <= from) return start;

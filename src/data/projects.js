@@ -1,17 +1,15 @@
-import { ExternalLink, Code2 } from "lucide-react";
+export const gameUrl = "/games/jordans/index.html";
 
 const repo = (path) => ({
   label: "Repo",
   href: "https://github.com/MarcusBullock22/" + path,
-  icon: Code2,
 });
 const demo = (href, label = "Live Demo") => ({
   label,
   href,
-  icon: ExternalLink,
 });
 
-// Configure after Railway assigns the public domain. Omit the button until then.
+// Only expose the demo when a public origin is configured.
 const folioUrl = import.meta.env.VITE_FOLIO_URL?.trim();
 const folioDemo = /^https:\/\/[^/\s]+\/?$/.test(folioUrl ?? "")
   ? [demo(new URL("/demo", folioUrl).href)]
@@ -22,10 +20,17 @@ export const projects = [
   {
     name: "MAI · AI Personal Assistant",
     preview: "/mai-preview.png",
-    study:
-      "A calendar assistant needs a way to catch a misheard request. MAI shows the proposed change before it writes to the calendar. Try moving a meeting in the demo and check the proposed time before confirming.",
+    study: {
+      problem:
+        "What happens when the microphone picks up the wrong meeting length?",
+      design:
+        "I separated finding a time from booking it. The browser uses a small set of commands and shows the proposed change for approval. That costs an extra click, but a misheard request can’t silently change the calendar.",
+      result:
+        "Ask for 45 minutes on the sample day. MAI finds 9:30 to 10:15 a.m. between existing meetings. The calendar stays at three events until you confirm the fourth.",
+      next: "I’d test more ways of asking for the same time slot and track how often people correct the proposed duration.",
+    },
     group: "AI",
-    desc: "Talk to an animated assistant, find time between meetings and confirm a calendar change. The browser demo uses fictional data. The Windows edition adds optional AI replies.",
+    desc: "MAI finds time between meetings and asks before booking. The browser demo uses fictional data. The Windows app adds optional AI replies.",
     links: [
       demo("/mai/index.html"),
       repo("mai-ai-assistant"),
@@ -39,21 +44,35 @@ export const projects = [
   {
     name: "Retail Delta Lakehouse",
     preview: "/lakehouse.svg",
-    study:
-      "A bad load can change the daily revenue total. The pipeline checks orders before aggregation and keeps previous table versions in Delta Lake. The recovery exercise restores an earlier snapshot so you can compare the totals.",
+    study: {
+      problem:
+        "A missing customer can make a sale disappear from a report. A duplicate customer can count it twice.",
+      design:
+        "I used left joins to keep unmatched orders for investigation and stopped publication on duplicate lookup keys. Rebuilding the full snapshot handles corrections and deletions, but it also rereads unchanged orders.",
+      result:
+        "Of seven sample orders, three paid orders totaled $107.50. One was canceled and three failed validation. The recovery test restored the $107.50 total after a bad load left only $60.",
+      next: "Before switching to incremental loads, I’d require a reliable ordering of changes and an explicit way to identify deleted orders.",
+    },
     group: "Data",
-    desc: "Trace retail orders from S3, PostgreSQL, and a product API through validation and daily revenue reporting. Restore a previous Delta snapshot after a bad load.",
+    desc: "A daily sales report combines S3 orders, PostgreSQL customer records and a product API. Each rejected order keeps its reason.",
     links: [repo("retail-delta-lakehouse")],
     stack: ["Databricks", "PySpark", "Delta Lake", "SQL"],
   },
   {
     name: "AI Data Quality Monitor",
     preview: "/monitor-preview.png",
-    study:
-      "I wanted to see how much review work a model creates. At the default cutoff in the sample, the model flags 20 transactions. Ten are false positives. Move the cutoff to see how many real anomalies a smaller review queue would miss.",
+    study: {
+      problem:
+        "How many ordinary transactions would a reviewer have to check to catch ten unusual ones?",
+      design:
+        "I trained an Isolation Forest on 500 synthetic transactions and added ten anomalies for scoring. Raising the cutoff shortens the review queue, with the risk of missing unusual orders.",
+      result:
+        "At zero, the model flagged 20 records, including all ten anomalies. At 0.030, it flagged just the ten anomalies. The sample reuses training rows, so these numbers only describe this demo.",
+      next: "I’d choose the cutoff on a separate validation set, then measure missed cases and daily review volume on unseen transactions.",
+    },
     review: "/demos/data-quality/index.html",
     group: "AI",
-    desc: "Flag unusual prices, discounts, quantities, and shipping times with Isolation Forest. Review flagged records in a CSV upload or explore precision and recall on 510 synthetic transactions.",
+    desc: "An interactive review queue for unusual prices, quantities, discounts and shipping times. Upload a CSV or try the 510 sample transactions.",
     links: [
       demo("https://transaction-anomaly-monitor.streamlit.app/"),
       repo("transaction-anomaly-monitor"),
@@ -106,10 +125,7 @@ export const projects = [
     name: "All Along the Jordans",
     group: "Games",
     desc: "Play the browser adaptation of our 2013 Flash RPG. Fight through the Dark Lord’s guards to recover Guy’s stolen red Jordans.",
-    links: [
-      demo("/games/jordans/index.html", "Play game"),
-      repo("all-along-the-jordans"),
-    ],
+    links: [demo(gameUrl, "Play game"), repo("all-along-the-jordans")],
     stack: ["JavaScript", "Canvas", "Pixel art"],
   },
   {

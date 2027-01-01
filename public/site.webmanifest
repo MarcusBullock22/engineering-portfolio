@@ -3,6 +3,6 @@
   "short_name": "Marcus Bullock",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0B1020"
+  "background_color": "#faf9f5",
+  "theme_color": "#151b19"
 }
