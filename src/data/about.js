@@ -9,10 +9,6 @@ export const about = {
     "Testing pipelines for missing or conflicting records",
     "Explaining technical trade-offs to engineers and analysts",
   ],
-  fun: [
-    "I spend most of my downtime with my wife and daughter.",
-    "I’m working my way through Old School RuneScape on an Ironman account.",
-    "I brought a Flash game my team made in 2013 back to life in the browser. You can play All Along the Jordans in Projects.",
-    "On weekends, I like trying new recipes on my Traeger.",
-  ],
+  downtime:
+    "I spend most of my free time with my wife and daughter. When I get a little time to myself, I’m usually grinding away on my Old School RuneScape Ironman or trying a new recipe on the Traeger.",
 };

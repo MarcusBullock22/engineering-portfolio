@@ -113,3 +113,12 @@ it("opens the current job by default and lets readers expand earlier roles", asy
   await userEvent.click(jobs[1].querySelector("summary"));
   expect(jobs[1].open).toBe(true);
 });
+
+it("links the personal story directly to the same game as Projects", () => {
+  render(<PortfolioSite />);
+  const story = screen.getByRole("link", { name: "All Along the Jordans" });
+  expect(story.pathname).toBe("/games/jordans/index.html");
+  expect(story.href).toBe(screen.getByRole("link", { name: "Play game" }).href);
+  expect(story.target).toBe("_blank");
+  expect(story.rel).toBe("noopener noreferrer");
+});
