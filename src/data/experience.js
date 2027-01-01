@@ -35,8 +35,8 @@ export const experience = [
       "Architected and deployed end-to-end ML pipelines and reporting APIs in Azure Databricks and SQL Server, accelerating decision cycles for analysts and command teams.",
       "Built governed self-service analytics with Power BI and Collibra, improving data quality, usability, and lineage across classified and unclassified environments.",
       "Productionized LLM-powered workflows for document triage and intelligence brief generation in ADE (All-Domain Environment), reducing manual effort by 60%+.",
-      "Automated integration between Vantage, SharePoint, and internal SQL data sources, enabling seamless ingestion for mission dashboards.",
-      "Partnered with military and civilian stakeholders to gather requirements, ship enhancements, and reduce time-to-insight with reusable data contracts and APIs.",
+      "Automated integration between Vantage, SharePoint, and internal SQL data sources, so mission dashboards could pull from all three.",
+      "Partnered with military and civilian stakeholders to gather requirements, ship enhancements, and reuse data contracts and APIs across projects.",
     ],
     tags: [
       "Azure",
@@ -59,7 +59,7 @@ export const experience = [
     bullets: [
       "Built and automated Azure Data Factory ELT pipelines to unify Salesforce, Yardi, and third-party sources into governed analytics models.",
       "Implemented CI/CD pipelines across Development, QA, and Production environments using Azure DevOps, enabling safe and repeatable ADF deployments.",
-      "Optimized database structures and rewritten SQL stored procedures, reducing report latency by 35% and improving operational SLA compliance.",
+      "Optimized database structures and rewrote SQL stored procedures, reducing report latency by 35% and improving operational SLA compliance.",
       "Developed Power BI dashboards and financial models that increased visibility into land value analytics and borrower risk scoring.",
     ],
     tags: [

@@ -21,17 +21,26 @@ const folioDemo = /^https:\/\/[^/\s]+\/?$/.test(folioUrl ?? "")
 export const projects = [
   {
     name: "MAI · AI Personal Assistant",
+    preview: "/mai-preview.png",
+    study:
+      "A calendar assistant needs a way to catch a misheard request. MAI shows the proposed change before it writes to the calendar. Try moving a meeting in the demo and check the proposed time before confirming.",
     group: "AI",
     desc: "Talk to an animated assistant, find time between meetings and confirm a calendar change. The browser demo uses fictional data. The Windows edition adds optional AI replies.",
     links: [
       demo("/mai/index.html"),
       repo("mai-ai-assistant"),
-      demo("https://github.com/MarcusBullock22/mai-ai-assistant/blob/main/ARCHITECTURE.md", "Architecture"),
+      demo(
+        "https://github.com/MarcusBullock22/mai-ai-assistant/blob/main/ARCHITECTURE.md",
+        "Architecture",
+      ),
     ],
     stack: ["Rust", "Tauri", "JavaScript", "Web Speech", "OpenAI"],
   },
   {
     name: "Retail Delta Lakehouse",
+    preview: "/lakehouse.svg",
+    study:
+      "A bad load can change the daily revenue total. The pipeline checks orders before aggregation and keeps previous table versions in Delta Lake. The recovery exercise restores an earlier snapshot so you can compare the totals.",
     group: "Data",
     desc: "Trace retail orders from S3, PostgreSQL, and a product API through validation and daily revenue reporting. Restore a previous Delta snapshot after a bad load.",
     links: [repo("retail-delta-lakehouse")],
@@ -39,6 +48,10 @@ export const projects = [
   },
   {
     name: "AI Data Quality Monitor",
+    preview: "/monitor-preview.png",
+    study:
+      "I wanted to see how much review work a model creates. At the default cutoff in the sample, the model flags 20 transactions. Ten are false positives. Move the cutoff to see how many real anomalies a smaller review queue would miss.",
+    review: "/demos/data-quality/index.html",
     group: "AI",
     desc: "Flag unusual prices, discounts, quantities, and shipping times with Isolation Forest. Review flagged records in a CSV upload or explore precision and recall on 510 synthetic transactions.",
     links: [
@@ -72,12 +85,7 @@ export const projects = [
     name: "GE Ledger · OSRS Market Analyzer",
     group: "AI",
     desc: "Search for an Old School RuneScape item, forecast its price from Grand Exchange history, and estimate the potential return on a trade.",
-    links: [
-      demo(
-        "https://ge-ledger.streamlit.app/",
-      ),
-      repo("ge-ledger"),
-    ],
+    links: [demo("https://ge-ledger.streamlit.app/"), repo("ge-ledger")],
     stack: ["Streamlit", "TensorFlow", "LSTM", "Pandas"],
   },
   {
@@ -108,7 +116,10 @@ export const projects = [
     name: "Hot Potato Game Manager",
     group: "Games",
     desc: "Manage a multiplayer dice game in the browser. Track eliminations, recalculate payouts when players leave, and export the round history as JSON.",
-    links: [demo("https://hot-potato-game-manager.streamlit.app/"), repo("hot-potato-game-manager")],
+    links: [
+      demo("https://hot-potato-game-manager.streamlit.app/"),
+      repo("hot-potato-game-manager"),
+    ],
     stack: ["Python", "Streamlit", "Unit testing"],
   },
   {
