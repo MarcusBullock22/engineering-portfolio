@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import useActiveSection from "../hooks/useActiveSection";
+import { profile } from "../data/profile";
 export default function Navigation({ items }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
@@ -22,7 +23,7 @@ export default function Navigation({ items }) {
       >
         <a
           className="brand"
-          aria-label="Marcus Bullock"
+          aria-label={profile.name}
           onClick={() => setOpen(false)}
           href="#hero"
         >

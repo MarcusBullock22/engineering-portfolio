@@ -17,7 +17,16 @@ export default function ProjectCard({ project }) {
         {project.study && (
           <details>
             <summary>Case study</summary>
-            <p>{project.study}</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>{project.study.problem}</dd>
+              <dt>Design decision</dt>
+              <dd>{project.study.design}</dd>
+              <dt>Sample result</dt>
+              <dd>{project.study.result}</dd>
+              <dt>What I’d change</dt>
+              <dd>{project.study.next}</dd>
+            </dl>
             {project.review && (
               <a
                 href={project.review}

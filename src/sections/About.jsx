@@ -1,5 +1,6 @@
 import Section from "../components/Section";
 import { about } from "../data/about";
+import { gameUrl } from "../data/projects";
 
 const About = () => (
   <Section id="about" label="About Me">
@@ -15,7 +16,7 @@ const About = () => (
           <ul className="mt-2 grid sm:grid-cols-2 gap-2 text-sm">
             {about.highlights.map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <span className="inline-block w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-700" />{" "}
+                <span className="inline-block w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-700" />
                 {item}
               </li>
             ))}
@@ -31,7 +32,7 @@ const About = () => (
           was bringing{" "}
           <a
             className="italic text-[var(--green)] underline underline-offset-4"
-            href="/games/jordans/index.html"
+            href={gameUrl}
             target="_blank"
             rel="noopener noreferrer"
           >

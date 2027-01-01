@@ -258,8 +258,18 @@ summary {
   font-size: 14px;
   cursor: pointer;
 }
-.feature details p {
-  margin: 10px 0;
+.feature dl {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.feature dt {
+  margin: 14px 0 3px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.project-list:has(details[open]) .feature {
+  align-self: start;
 }
 .entry,
 .row,

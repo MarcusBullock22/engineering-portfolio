@@ -1,13 +1,10 @@
-import { it, expect, vi, afterEach } from "vitest";
+import { it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Projects from "../src/sections/Projects";
 import Notes from "../src/sections/Notes";
 import PortfolioSite from "../src/PortfolioSite";
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
+afterEach(cleanup);
 it("filters projects and restores all cards", async () => {
   render(<Projects />);
   const user = userEvent.setup();
@@ -34,14 +31,6 @@ it("opens and closes an inline note", async () => {
   expect(screen.queryByRole("dialog")).toBeNull();
 });
 it("links each navigation entry to a unique section and closes the menu", async () => {
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
   const { container } = render(<PortfolioSite />);
   const links = container.querySelectorAll("nav li a");
   expect(links.length).toBe(container.querySelectorAll("main section").length);
@@ -121,4 +110,42 @@ it("links the personal story directly to the same game as Projects", () => {
   expect(story.href).toBe(screen.getByRole("link", { name: "Play game" }).href);
   expect(story.target).toBe("_blank");
   expect(story.rel).toBe("noopener noreferrer");
+});
+
+it("shows the verified employment timeline in reverse chronological order", () => {
+  const { container } = render(<PortfolioSite />);
+  const rows = Array.from(
+    container.querySelectorAll("#experience summary"),
+    (row) => [
+      row.lastElementChild.textContent,
+      row.firstElementChild.textContent,
+    ],
+  );
+  expect(rows).toEqual([
+    ["Maximus", "Apr 2026 – Present"],
+    ["Halvik (Prime) & GDIT (Sub)", "Aug 2024 – Apr 2026"],
+    ["AgAmerica Lending", "Mar 2024 – Aug 2024"],
+    ["Data Age Business Systems", "Nov 2017 – Feb 2024"],
+    ["Kingston Healthcare", "May 2015 – Oct 2017"],
+  ]);
+});
+
+it("explains each featured decision, sample result and next step", async () => {
+  render(<Projects />);
+  const user = userEvent.setup();
+  for (const summary of screen.getAllByText("Case study")) {
+    await user.click(summary);
+    const study = summary.parentElement;
+    expect(
+      Array.from(study.querySelectorAll("dt"), (el) => el.textContent),
+    ).toEqual([
+      "Problem",
+      "Design decision",
+      "Sample result",
+      "What I’d change",
+    ]);
+    expect(study.querySelectorAll("dd")).toHaveLength(4);
+    await user.click(summary);
+    expect(study.open).toBe(false);
+  }
 });

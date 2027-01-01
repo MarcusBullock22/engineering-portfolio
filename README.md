@@ -2,7 +2,7 @@
 
 [Portfolio](https://marcusportfolio-six.vercel.app/) · [Play All Along the Jordans](https://marcusportfolio-six.vercel.app/games/jordans/index.html) · [Game source](https://github.com/MarcusBullock22/all-along-the-jordans)
 
-This React site presents engineering projects, work experience, credentials and technical writing. Each section has its own component in [src/components](src/components). [Project data](src/data/projects.js) supplies the cards and links to source repositories and live demos.
+This React site presents engineering projects, work experience, credentials and technical writing. [Project data](src/data/projects.js) supplies the cards and links to source repositories and live demos.
 
 ## Local development
 

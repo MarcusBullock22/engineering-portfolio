@@ -3,7 +3,7 @@ export const profile = {
   title: "Principal Data Engineer",
   clearance: "Active TS/SCI with CI Polygraph",
   tagline:
-    "At Maximus, I build data platforms and APIs for defense teams. I work on the rules that decide which records to trust when systems disagree.",
+    "I’m a Principal Data Engineer at Maximus, where I design data platforms and APIs for defense operations. My work focuses on data architecture, interoperability and keeping records reliable across systems.",
   location: "Fayetteville, NC",
   email: "marcbullock22@gmail.com",
   resumeUrl: "/documents/Marcus_Bullocks_Data_Engineer_Resume.docx",

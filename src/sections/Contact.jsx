@@ -6,9 +6,9 @@ export default function Contact() {
   return (
     <Section id="contact" label="Get in touch">
       <p className="max-w-prose text-lg text-[var(--muted)]">
-        I’m always interested in discussing data engineering, distributed systems
-        and AI research. If you have a role in mind or a question about one of
-        my projects, I’d be glad to hear from you.
+        I’m always interested in discussing data engineering, distributed
+        systems and AI research. If you have a role in mind or a question about
+        one of my projects, I’d be glad to hear from you.
       </p>
       <div className="mt-5 flex flex-wrap gap-x-8 font-semibold text-[var(--green)]">
         <a className="py-3" href={`mailto:${profile.email}`}>
