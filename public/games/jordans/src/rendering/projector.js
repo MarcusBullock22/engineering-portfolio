@@ -59,7 +59,7 @@ function project(c, list, tick = 0) {
     c.restore();
   }
 }
-function gradient(c, [kind, [a, b, d, e, x, y], stops]) {
+function gradient(c, [kind, [a, b, , , x, y], stops]) {
   const u = 16384 * a,
     v = 16384 * b;
   const g =

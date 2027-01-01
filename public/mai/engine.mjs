@@ -103,7 +103,7 @@ export function answer(raw, s) {
   ) {
     const free = gap(s.events, 60);
     return reply(
-      s.events.map(([a, b, name]) => clock(a) + " · " + name).join("\n") +
+      s.events.map(([start, , name]) => clock(start) + " · " + name).join("\n") +
         (free !== null
           ? "\nYou have an hour free at " + clock(free) + "."
           : ""),

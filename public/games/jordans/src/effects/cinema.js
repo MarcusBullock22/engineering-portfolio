@@ -141,7 +141,7 @@ function cinemaFrame(time) {
   ctx.translate(216, 142);
   ctx.scale(1.3, 1.3);
   if (f > 0.28) eclipseWings(elapsed);
-  knight(0, 0, false, null, elapsed, Math.sin(Math.PI * f) * 0.78);
+  knight(0, 0, false, elapsed, Math.sin(Math.PI * f) * 0.78);
   ctx.restore();
   bar(f > 0.52 ? "ECLIPSE AWAKENED" : "THE DARK LORD", "#ff4036");
 }

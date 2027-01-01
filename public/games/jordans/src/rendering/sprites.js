@@ -1,9 +1,6 @@
 // Draw on a low-resolution grid. Scanline fills preserve hard edges on diagonal feathers and blades.
 const ink = "#130e24",
-  ivory = "#fff5ce",
-  gold = "#ffb72e",
-  iron = "#626487",
-  silver = "#b9d5ee";
+  ivory = "#fff5ce";
 function poly(color, ...v) {
   const ys = v.filter((_, i) => i % 2);
   for (let y = Math.min(...ys); y < Math.max(...ys); y++) {

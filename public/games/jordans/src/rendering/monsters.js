@@ -14,7 +14,6 @@ function monster(s, x, y, time) {
       0,
       0,
       s.shades,
-      null,
       time,
       s.charging
         ? Math.min(1, time ? Math.max(0, (time - s.chargeStart) / 850) : 1)

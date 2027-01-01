@@ -1,5 +1,5 @@
 // The original blue blade gives way to the enchanted greatsword during the charge.
-function knight(x, y, enraged, stride = null, t = 0, cast = 0) {
+function knight(x, y, enraged, t = 0, cast = 0) {
   ctx.save();
   ctx.translate(x, y);
   if (!enraged && cast === 0) {

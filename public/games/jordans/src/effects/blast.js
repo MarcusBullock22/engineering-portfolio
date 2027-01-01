@@ -64,7 +64,7 @@ function blastFrame(t) {
     ctx.save();
     ctx.translate(277, 143);
     ctx.scale(1.29, 1.29);
-    knight(0, 0, false, null, t, f);
+    knight(0, 0, false, t, f);
     ctx.restore();
     chargeOrb(277, 143, 1.29, t, f);
     if (t > 1350) {
@@ -106,7 +106,7 @@ function blastFrame(t) {
   ctx.save();
   ctx.translate(361, 141);
   ctx.scale(0.86, 0.86);
-  knight(0, 0, false, null, t, 1);
+  knight(0, 0, false, t, 1);
   ctx.restore();
   halo(59, 145, t, true, 37);
   guy(59, 143, 2.4, "guard", true);
